@@ -13,6 +13,7 @@ To build feff85exafs, go to the `src/` folder and do
 
 
 * [Goals of the feff85exafs project](Goals-of-the-feff85exafs-project)
+* [Software dependencies required to build feff85exafs](Dependencies)
 * [The build system](The-build-system)
 * [The unit testing system](Unit-testing)
 * [Input/output](IO)
