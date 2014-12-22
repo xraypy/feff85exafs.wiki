@@ -2,6 +2,8 @@
 
 This is the feff85exafs wiki.  Here we document the development of feff85exafs.
 
+The content of this wiki mostly addresses the [BruceDev](https://github.com/xraypy/feff85exafs/tree/BruceDev) branch of [feff85exafs](https://github.com/xraypy/feff85exafs).
+
 For documentation about Feff8 itself, here is [a link to the document](http://feffproject.org/feff/Docs/feff8/feff84/feff84.pdf) (PDF) from the [Feff Project Website](http://feffproject.org/feffproject-feff.html).
 
 To build feff85exafs, go to the `src/` folder and do
