@@ -2,7 +2,9 @@ The feff85exafs project aims to provide high quality theoretical standards for E
 
 We started with a copy of Feff 8.5 donated by [The Feff Project](http://feffproject.org/) which had most of the code for XANES and other spectroscopies stripped out.  What remained was the code for self-consistent potentials, the pathfinder, and the code for computing and writing the components of F_eff.
 
-To make Feff more attractive for developers of EXAFS analysis software, we want to move beyond a model where Feff is run by making a system call to a compiled program which uses quirky, ill-defined files for its input and output structure.  We want to package the principle components of Feff into libraries that can be compiled against programs written in Fortran, C, or C++ or wrapped for use by interpreted languages such as Python, Perl, or Ruby.  To this end we have set several goals for this project.
+To make Feff more attractive for developers of EXAFS analysis software, we want to move beyond a model where Feff is run by making a system call to a compiled program which uses quirky, ill-defined files for its input and output structure.  We want to package the principle components of Feff into libraries that can be compiled against programs written in Fortran, C, or C++ or wrapped for use by interpreted languages such as Python, Perl, or Ruby.  
+
+To this end, these are the goals that Bruce has been working towards:
 
 ## Goals
 
