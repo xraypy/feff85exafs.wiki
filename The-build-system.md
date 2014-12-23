@@ -1,16 +1,16 @@
 # The feff85exafs build system
 
-We use [the SCons software construction tool](http://www.scons.org/) to manage the building and installation of the many parts of feff85exafs.  From the SCons website:
+Bruce chose to use [the SCons software construction tool](http://www.scons.org/) to manage the building and installation of the many parts of feff85exafs.  From the SCons website:
 
-	Think of SCons as an improved, cross-platform substitute for the
+    Think of SCons as an improved, cross-platform substitute for the
     classic Make utility with integrated functionality similar to
     autoconf/automake and compiler caches such as ccache.  In short,
     SCons is an easier, more reliable and faster way to build
     software.
 
-Because one of the main targets for feff85exafs development is Matt Newville's [Larch](https://github.com/xraypy/xraylarch/), SCons is attractive choice as it is also a Python-based tool.  In fact, the SConstruct files (i.e. the SCons equivalent of a Makefile) are themselves python scripts.  Thus anyone sufficiently famliar with python to be happy using Larch will also be happy using SCons.
+Because one of the main targets for feff85exafs development is Matt Newville's [Larch](https://github.com/xraypy/xraylarch/), SCons is attractive choice as it is also a Python-based tool.  In fact, the SConstruct files (i.e. the SCons equivalent of a Makefile) are themselves python scripts.  Thus anyone sufficiently famliar with python to be happy using Larch should also be happy enough using SCons.
 
-We want the build system to work on all the major platforms -- linux, Windows, and Mac.  SCons fits that requirement, although the feff85excafs build system has not yet been tested on Windows or Mac.
+The build system should work on all the major platforms -- linux, Windows, and Mac.  SCons fits that requirement, although the feff85excafs build system has not yet been tested on Windows or Mac.
 
 ## Configuring the build system
 
@@ -31,6 +31,10 @@ at the command line will build everything, including the executable components a
 
 Similarly,
 
+```
+~> scons install
+```
+or
 ```
 ~> sudo scons install
 ```
@@ -57,7 +61,7 @@ Others -- `ATOM/`, `COMMON/`, `DEBYE/`, `EXCH/`, `FOVRG/`, `HEADERS/`, `JSON/`, 
 
 Before attempting to build the wrappers, you **must** build and install the rest of feff85exafs following the instructions above.
 
-As part of the installation process, certain files will be copied from `src/GENFMT/` to various places in the `wrappers/` directory.  Without those files, it is imporssible to build certain wrappers.
+As part of the installation process, certain files will be copied from `src/GENFMT/` to various places in the `wrappers/` directory.  Without those files, it is impossible to build certain wrappers.
 
 ### The Fortran entry point
 
@@ -100,29 +104,12 @@ Wrappers for other languages are welcome.  Feel free to fork feff85exafs, add a 
 
 ## The json-fortran library
 
-An experiment being conducted with feff85exafs is to replace most of Feff's weird intermediate text files -- the things called `modN.inp`, `xsect.bin`, `geom.dat`, `global.dat`, and so on -- with JSON files containing the equivalent information.  To make this happen, Bruce used a Fortran 90 implementation of the JSON spec: https://github.com/jacobwilliams/json-fortran
+An experiment being conducted with feff85exafs is to replace most of Feff's weird intermediate text files -- the things called `modN.inp`, `xsect.bin`, `geom.dat`, `global.dat`, and so on -- with JSON files containing the equivalent information.  To make this happen, Bruce used a Fortran 2003 implementation of the JSON spec: https://github.com/jacobwilliams/json-fortran
 
-This works, but it imposes an additional compiler constraint on feff85exafs.  Along with a Fortran 77 compiler (for most of Feff) and a C compiler (for the wrappers), you also need a Fortran 90 compiler.
+This works, but it imposes an additional compiler constraint on feff85exafs.  Along with a Fortran 77 compiler (for most of Feff) and a C compiler (for the wrappers), you also need a Fortran 90 compiler that knows Fortran 2003 extensions.
 
 Using [gfortran](https://gcc.gnu.org/wiki/GFortran), version 4.9.2 or higher is required.  Version 4.8 is known not to compile json-fortran correctly.
 
 We currently have no experience with other compilers, but the [json-fortran github page](https://github.com/jacobwilliams/json-fortran) claims that the Intel compiler and Visual Studio 2010 can be made to work.
 
-Before compiling the rest of Feff, you must build and install json-fortran.  When you clone json-fortran, it comes with a crude build script called `build.sh`, which worked for Bruce.  Simply run this script:
-
-```
-./build.sh
-```
-
-This will create a `lib/` directory with three files: `json_module.mod`,  `json_module.o`, and  `libjsonfortran.a`.  On a linux machine, install these usnig the following command:
-
-```
-sudo cp -v lib/* /usr/local/lib/
-```
-
-Make sure that `/usr/local/lib` is in your linker/loader path.  On linux, check the files in `/etc/ld.so.conf.d/`.  You may need to set the appropriate environment variable:
-
-```
-export LD_LIBRARY_PATH=/usr/local/lib
-```
-
+A recent version of json-fortran is in the source tree in `src/` and gets compiled along with the rest of Feff.
