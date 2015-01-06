@@ -26,7 +26,7 @@ in the top folder.
 
 For more information about implementations for individual programming languages, see the individual README files :
 
-* [Fortran](https://github.com/xraypy/feff85exafs/tree/BruceDev/wrappers/fortran)
-* [C](https://github.com/xraypy/feff85exafs/tree/BruceDev/wrappers/C)
-* [python](https://github.com/xraypy/feff85exafs/tree/BruceDev/wrappers/python)
-* [perl](https://github.com/xraypy/feff85exafs/tree/BruceDev/wrappers/perl)
+* [Fortran](https://github.com/xraypy/feff85exafs/tree/master/wrappers/fortran)
+* [C](https://github.com/xraypy/feff85exafs/tree/master/wrappers/C)
+* [python](https://github.com/xraypy/feff85exafs/tree/master/wrappers/python)
+* [perl](https://github.com/xraypy/feff85exafs/tree/master/wrappers/perl)
