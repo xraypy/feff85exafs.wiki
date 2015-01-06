@@ -1,6 +1,6 @@
 # The feff85exafs unit testing framework
 
-The unit testing framework lives in the `t/materials/` directory.  This location may change in the future.
+The unit testing framework lives in the `tests/` directory.  This location may change in the future.
 
 The framework is implemented as a [Larch](https://github.com/xraypy/xraylarch/) plugin called `f85ut.py` and is intended to be run using the [nose](https://nose.readthedocs.org/en/latest/) unit testing tool.
 
@@ -55,7 +55,7 @@ For each material, the following tests are made:
 
 6. Is S02 calculated the same as in the baseline calculation?
 
-7. Does a fit to EXAFS data produce identical fitting and stistical results as with the baseline calculation?
+7. Does a fit to EXAFS data produce identical fitting and statistical results as with the baseline calculation?
 
 8. Are all of those tests passed for non-self-consistent and self-consistent calculations of the potentials?
 
@@ -65,7 +65,7 @@ At all times, all tests **must** pass.
 
 First copy the file `f85ut.py` to your personal Larch plugin folder, `$HOME/.larch/modules` on Unix or Mac OSX or `$USER\\larch\\modules` on Windows.
 
-To run the full test suite, go to the `t/materials/` folder and run  this command:
+To run the full test suite, run this command from the top directory:
 
 ```
 ~> nosetests --verbosity=3
@@ -91,7 +91,7 @@ The individual tests run by the full testing can be run by hand.  To do so, fire
   using python 2.7.6, numpy 1.8.2, wx-enabled, wx version 2.8.12.1
 ```
 
-Once larch is running, load  the unit testing plugin and create a unit testing object:
+Once larch is running, load the unit testing plugin and create a unit testing object:
 
 ```
 larch> add_plugin('f85ut')
@@ -101,5 +101,5 @@ larch> a=ut('Copper')
 
 The unit testing object points at one of subfolders beneath `t/materials/`.  Creating the object, loads files from that folder and prepares the object to perform tests on that material.
 
-Once you have a testing object (`a` in this example), you can run any of the individual tests.  See the [README file](https://github.com/xraypy/feff85exafs/blob/master/t/materials/README.md) in the `t/materials/` folder for a complete listing of available tests.  When run interactively, many of the tests have a visual component in the form of plots of the columns of `feffNNNN.dat` for the test run compared to the baseline.
+Once you have a testing object (`a` in this example), you can run any of the individual tests.  See the [README file](https://github.com/xraypy/feff85exafs/blob/master/tests/README.md) in the `tests/` folder for a complete listing of available tests.  When run interactively, many of the tests have a visual component in the form of plots of the columns of `feffNNNN.dat` for the test run compared to the baseline.
 
