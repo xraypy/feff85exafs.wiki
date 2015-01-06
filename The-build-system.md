@@ -20,7 +20,7 @@ At this time, compilation has only been tested using gcc and gfortran on an Ubun
 
 ## Building and installing everything
 
-From the `src/` directory, simply typing
+From the top directory, simply typing
 
 ```
 ~> scons
