@@ -8,7 +8,7 @@ To this end, these are the goals that we have been working towards:
 
 ## Goals
 
-1. Build the components of Feff using a robust, well-tested, well-supported **build system**.  The build system should manage both the compilation of Feff as conventional executable components and as libraries for use as described above.  We have adopted [the SCons software construction tool](http://www.scons.org/).  *This is largely complete. It works well on linux, has been tested Mac, but is not yet tested on Windows.*
+1. Build the components of Feff using a robust, extensible, well-tested, well-supported, cross-platform **build system**.  The build system should manage both the compilation of Feff as conventional executable components and as libraries for use as described above.  We have adopted [the SCons software construction tool](http://www.scons.org/).  *This is largely complete. It works well on linux, has been tested Mac, but is not yet tested on Windows.*
 
 2. **Clean up** existing code so that it compiles with few or no warnings, even with the compiler instructed to issue a high level of warnings.  The code should also be cleaned up such that it triggers no memory usage warnings when programs are run using a memory checking tool such as [Valgrind](http://valgrind.org/).  Where possible, replace the use of common blocks with long argument lists.  This makes it easier to develop C wrappers for the components of Feff.  *Substantial progress has been made, but work remains.*
 
