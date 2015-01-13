@@ -8,7 +8,7 @@ To build and test feff85exafs, simply do
 
 ```
 ~> scons
-~> nosetests --verbosity=3
+~> LD_LIBRARY_PATH='wrappers/python:src/GENFMT' && nosetests --verbosity=3
 ~> sudo scons install
 ```
 
