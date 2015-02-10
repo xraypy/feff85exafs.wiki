@@ -128,6 +128,8 @@ At this time, [SWIG](http://swig.org) is sued to generate perl and python wrappe
 
 http://www.microsoft.com/en-us/download/details.aspx?id=44266
 
+http://stackoverflow.com/questions/3047542/building-lxml-for-python-2-7-on-windows
+
 ## Building feff85exafs
 
 Whew!  That was a lot of stuff.  Now, you are ready to build feff85exafs.
