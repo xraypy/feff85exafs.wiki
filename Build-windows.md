@@ -103,11 +103,12 @@ Unfortunately, gcc 4.9 is a bit bleeding edge at the time of this writing.  At t
 
 You, like me, may already have MinGW on your computer.  If you have a copy of Demeter, Demeter comes with enough of MinGW to compile up most Perl modules with binary components.  Currently the Demeter installer puts gcc 4.7 on your computer and puts its location in the execution path.
 
-On my computer, the gcc 4.9 executables were installed into `C:\Program Files\mingw-w64\x86_64-4.9.2-win32-seh-rt_v3-rev1\mingw64\bin`.  I use the MinGW terminal, which runs bash.  I source a file containing the following to get the execution PATH munged correctly to use gcc 4.9.  I also define some useful aliases and put SWIG (see the next section) in the PATH.
+On my computer, the gcc 4.9 executables were installed into `C:\Program Files\mingw-w64\x86_64-4.9.2-win32-seh-rt_v3-rev1\mingw64\bin`.  I use the MinGW terminal, which runs bash.  I source a file containing the following to get the execution PATH munged correctly to use gcc 4.9.  I also define some useful aliases and put several other things that we'll need in the PATH.
 ```sh
 alias ls='ls -F --color=always'
-alias scons='python /c/Python27/Scripts/scons.py'
 alias rm='rm -i'
+alias scons='python /c/Python27/Scripts/scons.py'
+alias pip='/c/Python27/Scripts/pip.exe'
 
 ## need to put the location of gcc 4.9 at the front of the path
 ## (Demeter, for instance, comes with 4.7, which won't work for json-fortran)
@@ -115,8 +116,12 @@ export PATH=/C/Program\ Files/mingw-w64/x86_64-4.9.2-win32-seh-rt_v3-rev1/mingw6
 
 ## want the installation location of swig at the end of the path
 export PATH=$PATH:/c/Program\ Files/swigwin-3.0.5
+export PATH=$PATH:/c/Program\ Files/larch/bin
+export PATH=$PATH:/c/Program\ Files/larch/dlls/win32
 ```
-**NOTE:  Put equivalent cmd.exe script here.**
+**NOTE:** Unix-style separators (`/`) are needed when working in Bash and spaces must be escaped.  Locations may be different on your computer.
+
+**NOTE:** I was not able to make the build work using the normal Windows command prompt and I have not tried at all with PowerShell.  YMMV with those shells.
 
 ### Install SWIG
 
