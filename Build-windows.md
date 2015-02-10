@@ -124,6 +124,10 @@ At this time, [SWIG](http://swig.org) is sued to generate perl and python wrappe
 
 [Grab the SWIG package here.](http://www.swig.org/download.html)  This is a zip file.  You will have to unzip it someplace.  I unpacked mine in `C:\Program Files`.  The SWIG executable is, therefore, `C:\Program Files\swigwin-3.0.5\swig.exe`.
 
+### Microsoft Visual C++ Compiler for Python 2.7 
+
+http://www.microsoft.com/en-us/download/details.aspx?id=44266
+
 ## Building feff85exafs
 
 Whew!  That was a lot of stuff.  Now, you are ready to build feff85exafs.
