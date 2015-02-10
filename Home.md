@@ -17,6 +17,7 @@ in the top folder.
 * [Goals of the feff85exafs project](Goals-of-the-feff85exafs-project)
 * [Software dependencies required to build feff85exafs](Dependencies)
 * [The build system](The-build-system)
+* [Building on Windows](Build-windows)
 * [The unit testing system](Unit-testing)
 * [Input/output](IO)
 * [The stand-alone potentials calculator](POT-XSPH)
