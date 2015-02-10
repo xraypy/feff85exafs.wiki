@@ -1,6 +1,8 @@
 # Building feff85exafs on Windows
 
-On this page, I document how I build feff85exafs on a Windows 7 machine using gfortran
+On this page, I document how I build feff85exafs on a Windows 7 machine using gfortran.
+
+I had to do a lot of prep work to get my machine ready to do the build.  Hopefully, this will be simpler in the future.  For now, this was my path through the problem.
 
 ## Dependencies
 
@@ -10,11 +12,11 @@ Since the build system and the unit testing system use Python, you **must** have
 
 Download, double click to install.
 
-Note that the python executable is `C:\Python27\python.exe`
+Note that the python executable is `C:\Python27\python.exe`.  Make sure that `C\Python27` is in your execution path.
 
 ### Required binary modules
 
-Larch will need the following:
+The build and unit testing framework, as well as many future uses of feff85exafs, require [Matt's Larch](https://github.com/xraypy/xraylarch).  Larch has some dependencies:
 
 1. numpy
 1. scipy
@@ -22,7 +24,7 @@ Larch will need the following:
 1. matplotlib
 1. sqlalchemy
 
-It is quite a lot of work to compile and install all their binary components and the various libraries they require.  Much simpler is to use one of the many repositories of pre-built packages.  There are multiple ways to solve this problem ([several of which are discussed on this page](http://www.scipy.org/install.html)).  I chose to use the [packages maintained by Christoph Gohlke](http://www.lfd.uci.edu/~gohlke/pythonlibs/).
+It is quite a lot of work to compile and install all these binary components and the various libraries they require.  Much simpler is to use one of the many repositories of pre-built packages.  There are multiple ways to solve this problem ([several of which are discussed on this page](http://www.scipy.org/install.html)).  I chose to use the [packages maintained by Christoph Gohlke](http://www.lfd.uci.edu/~gohlke/pythonlibs/).
 
 First you must upgrade to a more recent version of the `pip` python package installer.  I did this by following [these instructions](https://pip.pypa.io/en/latest/installing.html#install-pip).  Following that page, download [this file](https://bootstrap.pypa.io/get-pip.py), preserving its name as `get-pip.py`, then do
 ```
@@ -39,6 +41,12 @@ From [Christoph Gohlke's page](http://www.lfd.uci.edu/~gohlke/pythonlibs/), down
 1. sqlalchemy: `SQLAlchemy‑0.9.8‑cp27‑none‑win32.whl`
 
 Version numbers may have changed by the time you read this.
+
+Once downloaded, do
+```
+pip install numpy‑1.8.2+mkl‑cp27‑none‑win32.whl
+```
+and so on for all 5 packages.  Note that pip will follow and install additional dependencies.
 
 ### wxPython
 
@@ -110,5 +118,23 @@ export PATH=$PATH:/c/Program\ Files/swigwin-3.0.5
 ```
 **NOTE:  Put equivalent cmd.exe script here.**
 
-### INstall SWIG
+### Install SWIG
+
+At this time, [SWIG](http://swig.org) is sued to generate perl and python wrappers around the `feffpath` library.  Matt is working on a wrapper that uses [ctypes](https://docs.python.org/2/library/ctypes.html).  Bruce has an [Inline::C](https://metacpan.org/pod/Inline::C) wrapper on his todo list.  SWIG was a quick and easy way to get enough functionality written to make the unit test suite working correctly.
+
+[Grab the SWIG package here.](http://www.swig.org/download.html)  This is a zip file.  You will have to unzip it someplace.  I unpacked mine in `C:\Program Files`.  The SWIG executable is, therefore, `C:\Program Files\swigwin-3.0.5\swig.exe`.
+
+## Building feff85exafs
+
+Whew!  That was a lot of stuff.  Now, you are ready to build feff85exafs.
+
+From here, the build works exactly the same as on any other platform.  
+
+1. Use git to clone a copy of feff85exafs: `git clone https://github.com/xraypy/feff85exafs.git`
+
+1. cd to the feff85exafs folder
+
+1. do `python C:\Python27\Scripts\scons.py` or (using the allias I defined above) `scons`.  Wait as it chugs away.
+
+1. To install everything, ...
 
