@@ -95,7 +95,7 @@ With admin privilege, this command will now run to completion.
 
 ### Installing gfortran 4.9
 
-As discussed elsewhere on this wiki, we are using a Fortran 2008 implementation of a JSON parser/writer to handle passing configuration information between the free-standing Feff executables.  This will only compile correctly with gfortran 4.9 or later.  (Apparently Intel Fortran and Visual Studio can also be made to work, but I have experience with either of those.)
+As discussed elsewhere on this wiki, we are using a Fortran 2008 implementation of a JSON parser/writer to handle passing configuration information between the free-standing Feff executables.  This will only compile correctly with gfortran 4.9 or later.  (Apparently Intel Fortran and Visual Studio can also be made to work, but I have no experience with either of those.)
 
 Unfortunately, gcc 4.9 is a bit bleeding edge at the time of this writing.  At this time, [MinGW](http://www.mingw.org/) is shipping with gcc 4.8.  To get 4.9, I used the [nifty MinGW-builds effort](http://sourceforge.net/projects/mingwbuilds/files/).  Download and double click.  You now have gcc 4.9.
 
@@ -103,7 +103,7 @@ Unfortunately, gcc 4.9 is a bit bleeding edge at the time of this writing.  At t
 
 You, like me, may already have MinGW on your computer.  If you have a copy of Demeter, Demeter comes with enough of MinGW to compile up most Perl modules with binary components.  Currently the Demeter installer puts gcc 4.7 on your computer and puts its location in the execution path.
 
-On my computer, the gcc 4.9 executables were installed into `C:\Program Files\mingw-w64\x86_64-4.9.2-win32-seh-rt_v3-rev1\mingw64\bin`.  I use the MinGW terminal, which runs bash.  I source a file containing the following to get the execution PATH munged correctly to use gcc 4.9.  I also define some useful aliases and put several other things that we'll need in the PATH.
+On my computer, the gcc 4.9 executables were installed into `C:\Program Files\mingw-w64\x86_64-4.9.2-win32-seh-rt_v3-rev1\mingw64\bin`.  I am doing all this work in the MinGW terminal, which runs bash.  I source a file containing the following to get the execution PATH munged correctly to use gcc 4.9.  I also define some useful aliases and put several other things that we'll need in the PATH.
 ```sh
 alias ls='ls -F --color=always'
 alias rm='rm -i'
@@ -125,7 +125,7 @@ export PATH=$PATH:/c/Program\ Files/larch/dlls/win32
 
 ### Install SWIG
 
-At this time, [SWIG](http://swig.org) is sued to generate perl and python wrappers around the `feffpath` library.  Matt is working on a wrapper that uses [ctypes](https://docs.python.org/2/library/ctypes.html).  Bruce has an [Inline::C](https://metacpan.org/pod/Inline::C) wrapper on his todo list.  SWIG was a quick and easy way to get enough functionality written to make the unit test suite working correctly.
+At this time, [SWIG](http://swig.org) is used to generate perl and python wrappers around the `feffpath` library.  Matt is working on a wrapper that uses [ctypes](https://docs.python.org/2/library/ctypes.html).  Bruce has an [Inline::C](https://metacpan.org/pod/Inline::C) wrapper on his todo list.  SWIG was a quick and easy way to get enough functionality written to get the unit test suite working correctly.
 
 [Grab the SWIG package here.](http://www.swig.org/download.html)  This is a zip file.  You will have to unzip it someplace.  I unpacked mine in `C:\Program Files`.  The SWIG executable is, therefore, `C:\Program Files\swigwin-3.0.5\swig.exe`.
 
