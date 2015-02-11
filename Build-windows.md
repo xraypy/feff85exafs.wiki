@@ -10,6 +10,17 @@ At this time (2015-02-11), the build scripts are such that running scons from th
 
 **Table of Contents**
 * [Dependencies](#dependencies)
+  * [Python](#python)
+  * [Required binary modules](#required-binary-modules)
+  * [wxPython](#wxpython)
+  * [Non-binary python modules](#non-binary-modules-for-larch)
+  * [Install Larch](#install-larch)
+  * [gfortran 4.9](#installing-gfortran-49)
+  * [Using the correct version of gfortran](#using-the-correct-version-of-gfortran)
+  * [Install SWIG](#install-swig)
+* [Building feff85exafs](building-feff85exafs)
+
+-----
 
 ## Dependencies
 
