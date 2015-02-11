@@ -4,6 +4,10 @@ On this page, I document how I build feff85exafs on a Windows 7 machine using gf
 
 I had to do a lot of prep work to get my machine ready to do the build.  Hopefully, this will be simpler in the future.  For now, this was my path through the problem.
 
+At this time (2015-02-11), the build scripts are such that running scons from the top level folder on Windows will correctly build all of Feff (presuming you have followed all the instructions below).  `scons install` will install all the stuff into Larch's space (usually `C:\Program Files\larch`).  Once installed, the fortran and C example programs in `wrappers\` can be successfully built and run.  
+
+*The Python and Perl wrappers are not yet working on Windows and the unit testing system has not yet been tested.*
+
 ## Dependencies
 
 ### Python
@@ -147,5 +151,8 @@ From here, the build works exactly the same as on any other platform.
 
 1. do `python C:\Python27\Scripts\scons.py` or (using the allias I defined above) `scons`.  Wait as it chugs away.
 
-1. To install everything, ...
+1. To test everything, ...
 
+1. To install everything, do `scons install`.  This will put all the Feff stuff in the Larch location, usually `C:\Program Files\larch`.
+
+1. To build the fortran and C sample programs, cd to `wwrappers\fortran\` or `wrappers\C\`.  Do `scons` to build the example programs.  In each folder, there is a program called `makepath.exe` which generates a couple of `feffNNNN.dat` file for copper metal.  In the C folder, there is also a program called `errors.exe` which exercises the library's error reporting capabilities.
