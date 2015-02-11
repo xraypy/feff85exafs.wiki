@@ -29,5 +29,6 @@ For more information about implementations for individual programming languages,
 
 * [Fortran](https://github.com/xraypy/feff85exafs/tree/master/wrappers/fortran)
 * [C](https://github.com/xraypy/feff85exafs/tree/master/wrappers/C)
-* [python](https://github.com/xraypy/feff85exafs/tree/master/wrappers/python)
+* [python_ctypes](https://github.com/xraypy/feff85exafs/tree/master/wrappers/python_ctypes) (Matt's much more sensible ctypes-based wrapper)
+* [python](https://github.com/xraypy/feff85exafs/tree/master/wrappers/python) (Bruce's stab at a SWIG-based wrapper)
 * [perl](https://github.com/xraypy/feff85exafs/tree/master/wrappers/perl)
