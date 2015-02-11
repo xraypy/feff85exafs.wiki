@@ -8,6 +8,9 @@ At this time (2015-02-11), the build scripts are such that running scons from th
 
 *The Python and Perl wrappers are not yet working on Windows and the unit testing system has not yet been tested.*
 
+**Table of Contents**
+* [Dependencies](#dependencies)
+
 ## Dependencies
 
 ### Python
