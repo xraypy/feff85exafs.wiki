@@ -1,2 +1,0 @@
-* [Dependencies](#dependencies)
-* [Python](#python)
