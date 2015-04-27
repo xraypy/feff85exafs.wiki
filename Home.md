@@ -15,6 +15,7 @@ To build and test feff85exafs, simply do
 in the top folder.
 
 * [Goals of the feff85exafs project](Goals-of-the-feff85exafs-project)
+* [Development plan for 2015](Plan)
 * [Software dependencies required to build feff85exafs](Dependencies)
 * [The build system](The-build-system)
 * [Building on Windows](Build-windows)
