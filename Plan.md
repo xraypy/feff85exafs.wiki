@@ -24,3 +24,18 @@ They are presented, more or less, in the order of priority.
 
 1. Solicit more wrappers.  What language are popular packages written in?  Viper?  WinXAS?  etc
 
+
+***
+### Matt's Comments (28-Apr-2015)
+
+I think adding JSON or HDF5 would require F95 or later which could complicate support, though I really have no experience with these.  But I think it re-iterates the point that we should figure out who or what the target audience is.   
+
+Personally, I don't actually intend to use Feff *from Fortran*, I just want callable libraries that can be used.  So, I don't actually need it to do any I/O at all (I don't particularly want it to do I/O, and certainly do not want to have to maintain I/O in Fortran), I want to be able to pass in data arrays and get back data arrays.  If the Feff interface was valid F77 that would be even better -- I know that will work.
+
+So, while XDI is certainly better than feffNNNN.dat, and JSON is certainly better than feff.inp, and HDF5 is certainly better that phase.pad or phase.bin, I would live to see a lot less disk i/o from Fortran, and prefer long argument lists.  I think none of the argument lists for the individual functions would be *that* long by themselves, especially if we can eliminate the concept of RDINP as a module.   That way the I/O is handled entirely by the calling program (C, Perl, Python, whatever)...
+
+I think my edits here might be incomplete.... Hopefully more later.
+
+
+
+ 
